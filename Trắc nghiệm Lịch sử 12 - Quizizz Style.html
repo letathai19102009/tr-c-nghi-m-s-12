@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Lịch Sử 12 - Trắc Nghiệm 46 Câu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+        /* Custom Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            50% { box-shadow: 0 0 18px 4px rgba(245, 158, 11, 0.5); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        .streak-active {
+            animation: pulseGlow 1.5s infinite;
+        }
+        /* Quizizz-style 3D Option Cards */
+        .option-btn {
+            transition: all 0.15s ease;
+            border-bottom-width: 4px;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- Top Navigation Bar (Persistent Sound Toggle & Home) -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2 cursor-pointer" onclick="confirmReturnHome()">
+            <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-lg">
+                <i data-lucide="book-open-check" class="w-5 h-5 text-amber-300"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-tight tracking-tight">Sử 12 Quiz</h1>
+                <p class="text-[11px] text-purple-200 font-medium">46 câu ôn tập chuẩn</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Sound Toggle Button -->
+            <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 transition flex items-center gap-1.5 text-sm font-medium" title="Bật/Tắt âm thanh">
+                <i id="soundIcon" data-lucide="volume-2" class="w-5 h-5"></i>
+                <span class="hidden sm:inline" id="soundText">Âm thanh: Bật</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+        <!-- ================= 1. START SCREEN ================= -->
+        <section id="startScreen" class="bg-white rounded-3xl shadow-2xl p-6 sm:p-10 animate-pop-in border border-white/50">
+            <div class="text-center mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-700 font-bold text-xs uppercase tracking-wider mb-4">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ôn Tập Kiểm Tra - Lịch Sử 12
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+                    Thử Thách <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">46 Câu Hỏi</span>
+                </h2>
+                <p class="text-gray-500 text-sm sm:text-base max-w-xl mx-auto">
+                    Chủ đề: Hiệp hội các quốc gia Đông Nam Á (ASEAN) & Cách mạng tháng Tám năm 1945. Tích hợp tính điểm tốc độ, chuỗi đúng (Streak) và ôn lại câu sai.
+                </p>
+            </div>
+
+            <!-- Options Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <!-- Toggle Order Mode -->
+                <label class="cursor-pointer group">
+                    <input type="checkbox" id="shuffleQuestions" class="peer sr-only">
+                    <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all flex items-center gap-4 hover:border-purple-300">
+                        <div class="w-12 h-12 rounded-xl bg-gray-100 group-hover:bg-purple-100 peer-checked:bg-purple-600 flex items-center justify-center text-gray-600 transition-colors shrink-0">
+                            <i data-lucide="shuffle" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-bold text-gray-900">Xáo trộn câu hỏi</div>
+                            <div class="text-xs text-gray-500">Hiển thị ngẫu nhiên thứ tự 46 câu</div>
+                        </div>
+                    </div>
+                </label>
+
+                <!-- Toggle Shuffle Options -->
+                <label class="cursor-pointer group">
+                    <input type="checkbox" id="shuffleOptions" class="peer sr-only">
+                    <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 transition-all flex items-center gap-4 hover:border-indigo-300">
+                        <div class="w-12 h-12 rounded-xl bg-gray-100 group-hover:bg-indigo-100 flex items-center justify-center text-gray-600 transition-colors shrink-0">
+                            <i data-lucide="list-ordered" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-bold text-gray-900">Xáo trộn đáp án</div>
+                            <div class="text-xs text-gray-500">Đảo ngẫu nhiên vị trí A, B, C, D</div>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Auto Advance Setting -->
+            <div class="flex items-center justify-between bg-gray-50 px-5 py-3.5 rounded-2xl border border-gray-200 mb-8">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="fast-forward" class="w-5 h-5 text-purple-600"></i>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-800">Tự động chuyển câu tiếp theo</div>
+                        <div class="text-xs text-gray-500">Chuyển sau 1.4 giây khi chọn đáp án</div>
+                    </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="autoNextToggle" class="sr-only peer" checked>
+                    <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                </label>
+            </div>
+
+            <!-- Start Button -->
+            <button onclick="startQuiz(false)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:from-indigo-700 hover:to-fuchsia-700 text-white font-extrabold text-lg shadow-xl shadow-purple-500/30 border-b-4 border-purple-900 active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                BẮT ĐẦU LÀM BÀI
+            </button>
+
+            <!-- Keyboard Shortcut Hints -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-400 font-medium">
+                <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-600 font-bold">1-4</kbd> hoặc <kbd class="px-2 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-600 font-bold">A-D</kbd> Chọn đáp án</span>
+                <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-600 font-bold">Enter</kbd> Câu tiếp theo</span>
+            </div>
+        </section>
+
+
+        <!-- ================= 2. QUIZ SCREEN ================= -->
+        <section id="quizScreen" class="hidden flex-col gap-4">
+            <!-- Top Stats HUD -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3 sm:p-4 text-white flex flex-wrap items-center justify-between gap-3">
+                <!-- Progress Counter -->
+                <div class="flex items-center gap-3">
+                    <div class="px-3.5 py-1.5 rounded-xl bg-white/20 font-extrabold text-sm sm:text-base tracking-wide">
+                        Câu <span id="currentQNum">1</span>/<span id="totalQNum">46</span>
+                    </div>
+                    <span id="reviewModeBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-400 text-amber-950 font-bold text-xs uppercase tracking-wider">
+                        Ôn câu sai
+                    </span>
+                </div>
+
+                <!-- Score & Streak -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Streak Counter -->
+                    <div id="streakContainer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 border border-white/10 transition-all">
+                        <i data-lucide="flame" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                        <span class="font-bold text-sm" id="streakCount">0</span>
+                    </div>
+                    <!-- Score Counter -->
+                    <div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/90 shadow-lg shadow-emerald-900/20">
+                        <i data-lucide="trophy" class="w-4 h-4 text-yellow-200"></i>
+                        <span class="font-extrabold text-sm sm:text-base" id="scoreCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden backdrop-blur-sm">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400 transition-all duration-300 ease-out rounded-full" style="width: 0%;"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="questionCard" class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 animate-pop-in">
+                <!-- Question Header / Note Badge -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+                        Câu gốc #<span id="originalQId">1</span>
+                    </span>
+                    <span id="timerDisplay" class="text-xs font-bold text-gray-500 flex items-center gap-1 bg-gray-100 px-2.5 py-1 rounded-full">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> <span id="questionTime">0.0s</span>
+                    </span>
+                </div>
+
+                <!-- Question Text -->
+                <h3 id="questionText" class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-snug mb-6">
+                    Nội dung câu hỏi sẽ hiển thị ở đây...
+                </h3>
+
+                <!-- Optional Note for Q17 / Q19 -->
+                <div id="questionNote" class="hidden mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm flex items-start gap-2">
+                    <i data-lucide="info" class="w-4 h-4 mt-0.5 shrink-0 text-amber-600"></i>
+                    <span id="questionNoteText"></span>
+                </div>
+
+                <!-- Options Grid (Quizizz colorful style) -->
+                <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                    <!-- Option buttons injected via JS -->
+                </div>
+
+                <!-- Instant Feedback Footer -->
+                <div id="feedbackBanner" class="hidden mt-6 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div id="feedbackIconBox" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+                            <i id="feedbackIcon" data-lucide="check" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <div id="feedbackTitle" class="font-extrabold text-base sm:text-lg">Chính xác!</div>
+                            <div id="feedbackSubtitle" class="text-xs sm:text-sm font-medium opacity-90">+1200 điểm</div>
+                        </div>
+                    </div>
+                    <button id="nextQuestionBtn" onclick="nextQuestion()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-sm bg-gray-900 hover:bg-gray-800 text-white shadow-lg flex items-center justify-center gap-2 transition">
+                        <span>Câu tiếp theo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 3. RESULT SCREEN ================= -->
+        <section id="resultScreen" class="hidden bg-white rounded-3xl shadow-2xl p-6 sm:p-10 animate-pop-in">
+            <div class="text-center mb-8">
+                <div id="resultTrophyBox" class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center shadow-xl shadow-orange-500/30">
+                    <i data-lucide="award" class="w-10 h-10 text-white"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Hoàn Thành Bài Thi!</h2>
+                <p id="resultMessage" class="text-gray-500 text-sm sm:text-base">Bạn đã hoàn thành tất cả các câu hỏi trắc nghiệm Lịch sử 12.</p>
+            </div>
+
+            <!-- Key Stats Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                <div class="bg-purple-50 border border-purple-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1">Điểm số</div>
+                    <div id="resScore" class="text-2xl sm:text-3xl font-extrabold text-purple-900">0</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Tỉ lệ đúng</div>
+                    <div id="resAccuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">0%</div>
+                </div>
+                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Đúng / Tổng</div>
+                    <div id="resRatio" class="text-2xl sm:text-3xl font-extrabold text-blue-900">0/46</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-1">Chuỗi dài nhất</div>
+                    <div id="resBestStreak" class="text-2xl sm:text-3xl font-extrabold text-amber-900">0</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                <button id="retryWrongBtn" onclick="startQuiz(true)" class="hidden flex-1 py-3.5 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-lg shadow-rose-500/30 border-b-4 border-rose-800 active:translate-y-0.5 active:border-b-2 transition flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                    <span>Làm lại các câu sai (<span id="wrongCountBadge">0</span>)</span>
+                </button>
+                <button onclick="startQuiz(false)" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold shadow-lg shadow-purple-500/30 border-b-4 border-purple-900 active:translate-y-0.5 active:border-b-2 transition flex items-center justify-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    <span>Làm lại tất cả</span>
+                </button>
+                <button onclick="goHome()" class="py-3.5 px-5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold border border-gray-200 transition flex items-center justify-center gap-2">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Trang chủ</span>
+                </button>
+            </div>
+
+            <!-- Filter Tabs for Summary Table -->
+            <div class="border-t border-gray-200 pt-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="font-extrabold text-lg text-gray-900">Chi tiết bài làm</h3>
+                    <div class="flex bg-gray-100 p-1 rounded-xl w-fit">
+                        <button onclick="filterSummary('all')" id="tabAll" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm transition">Tất cả</button>
+                        <button onclick="filterSummary('wrong')" id="tabWrong" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-500 hover:text-rose-600 transition">Chỉ câu sai</button>
+                        <button onclick="filterSummary('correct')" id="tabCorrect" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-500 hover:text-emerald-600 transition">Câu đúng</button>
+                    </div>
+                </div>
+
+                <!-- Summary List -->
+                <div id="summaryList" class="space-y-3 max-h-[450px] overflow-y-auto pr-1">
+                    <!-- Summary items injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirm Modal (No native confirm/alert) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-pop-in">
+            <h4 class="font-extrabold text-lg text-gray-900 mb-2">Quay về trang chủ?</h4>
+            <p class="text-sm text-gray-500 mb-6">Tiến trình làm bài hiện tại của bạn sẽ không được lưu lại.</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition">Ở lại</button>
+                <button onclick="goHome()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           DATA: 46 Câu hỏi Lịch sử 12 (Chính xác 100% theo dữ liệu cung cấp)
+           ========================================================================= */
+        const RAW_QUESTIONS = [
+            {
+                id: 1,
+                question: "Ý không phản ánh đúng lí do các nước Đông Nam Á có nhu cầu hợp tác với nhau là",
+                options: [
+                    "phù hợp với xu hướng khu vực hóa ngày càng trở nên phổ biến trên thế giới.",
+                    "để cùng phát triển kinh tế, xã hội.",
+                    "tạo ra sức mạnh tập thể trong việc ứng phó với sự tranh giành ảnh hưởng giữa các nước lớn đối với khu vực.",
+                    "trở thành một cực của thế giới."
+                ],
+                correct: 3
+            },
+            {
+                id: 2,
+                question: "Những nước tham gia sáng lập Hiệp-hội các quốc gia Đông Nam Á là",
+                options: [
+                    "Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po.",
+                    "Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Mi-an-ma, Xin-ga-po.",
+                    "Thái Lan, Bru-nây, In-đô-nê-xi-a, Ma-lai-xi-a, Xin-ga-po.",
+                    "Thái Lan, Việt Nam, Xin-ga-po, Bru-nây, Ma-lai-xi-a."
+                ],
+                correct: 0
+            },
+            {
+                id: 3,
+                question: "Ý nào dưới đây không phản ánh đúng bối cảnh thành lập Hiệp hội các quốc gia Đông Nam Á?",
+                options: [
+                    "Các quốc gia Đông Nam Á cần hợp tác phát triển kinh tế sau khi giành được độc lập.",
+                    "Nhu cầu hạn chế sự ảnh hưởng của các cường quốc bên ngoài đối với khu vực.",
+                    "Những tổ chức hợp tác khu vực và quốc tế xuất hiện ngày càng nhiều và có hiệu quả.",
+                    "Cuộc chiến tranh xâm lược Việt Nam của đế quốc Mỹ bước vào giai đoạn kết thúc."
+                ],
+                correct: 3
+            },
+            {
+                id: 4,
+                question: "Ý không phản ánh đúng về mục đích thành lập của Hiệp hội các quốc gia Đông Nam Á là",
+                options: [
+                    "tăng cường hợp tác kinh tế, văn hóa, xã hội, tạo điều kiện cho các nước thành viên phát triển và hội nhập với khu vực, thế giới.",
+                    "phấn đấu để Đông Nam Á trở thành khu vực hòa bình, tự do, thịnh vượng.",
+                    "trở thành tổ chức bao gồm tất cả các quốc gia Đông Nam Á.",
+                    "nhất thể hóa khu vực về kinh tế - chính trị."
+                ],
+                correct: 3
+            },
+            {
+                id: 5,
+                question: "Tuyên bố Ba-li I (2 - 1976) có ý nghĩa như thế nào?",
+                options: [
+                    "Đánh dấu sự thành lập của ASEAN.",
+                    "Mở ra thời kì phát triển và hợp tác kinh tế giữa các nước thành viên.",
+                    "Mở ra thời kì hòa hợp giữa các nước ASEAN và các nước Đông Dương.",
+                    "Mở ra thời kì xây dựng cộng đồng ASEAN vững mạnh."
+                ],
+                correct: 1
+            },
+            {
+                id: 6,
+                question: "Vào nửa sau thập niên 90 của thế kỉ XX, điểm nổi bật trong quá trình phát triển của ASEAN là gì?",
+                options: [
+                    "Đã cải thiện và thiết lập quan hệ ngoại giao với các nước Đông Dương.",
+                    "Mở rộng thành viên từ 6 nước lên 10 nước.",
+                    "Các nước trong Hiệp hội đã kí Hiến chương ASEAN.",
+                    "Đã thành lập Cộng đồng ASEAN"
+                ],
+                correct: 1
+            },
+            {
+                id: 7,
+                question: "Ý nào dưới đây không phải là thành tựu chính trong quá trình hoạt động của ASEAN từ khi thành lập đến năm 2000?",
+                options: [
+                    "Kí Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á, đẩy mạnh hợp tác kinh tế, văn hoá,",
+                    "Kí Hiệp định Khung về tăng cường hợp tác kinh tế ASEAN và thỏa thuận về Khu vực Mậu dịch tự do ASEAN (1992).",
+                    "Mở rộng thành viên của ASEAN từ 5 nước ban đầu thành 10 nước.",
+                    "Thành lập Cộng đồng ASEAN."
+                ],
+                correct: 3
+            },
+            {
+                id: 8,
+                question: "Việt Nam gia nhập ASEAN (1995) đã mở ra nhiều cơ hội lớn cho công cuộc xây dựng và phát triển đất nước, ngoại trừ việc",
+                options: [
+                    "hội nhập, tiếp thu những thành tựu khoa học - kĩ thuật từ bên ngoài.",
+                    "thu hút nguồn vốn đầu tư của nước ngoài để phát triển kinh tế.",
+                    "nền kinh tế bị cạnh tranh khốc liệt, bản sắc văn hóa dân tộc có nguy cơ bị xói mòn.",
+                    "mở rộng, trao đổi và giao lưu văn hóa với bên ngoài."
+                ],
+                correct: 2
+            },
+            {
+                id: 9,
+                question: "Ý nào dưới đây không phản ánh đúng những thách thức lớn từ khi Việt Nam gia nhập tổ chức ASEAN?",
+                options: [
+                    "Nền kinh tế có sự chuyển biến tích cực, địa vị quốc tế không ngừng nâng cao.",
+                    "Chịu tác động của cuộc khủng hoảng kinh tế từ bên ngoài.",
+                    "Nền kinh tế bị cạnh tranh khốc liệt, bản sắc văn hóa dân tộc có nguy cơ bị xói mòn.",
+                    "Các thế lực thù địch tìm cách thực hiện \"diễn biến hòa bình\"."
+                ],
+                correct: 0
+            },
+            {
+                id: 10,
+                question: "Ý nào không phản ánh đúng vai trò của Việt Nam trong ASEAN hiện nay?",
+                options: [
+                    "Là một thành viên đáng tin cậy, có trách nhiệm và tích cực trong ASEAN.",
+                    "Góp phần tích cực trong việc thúc đẩy kết nạp các nước còn lại trong khu vực vào Hiệp hội, hình thành một khối ASEAN thống nhất, quy tụ 10 quốc gia ở Đông Nam Á.",
+                    "Đảm nhiệm vai trò Chủ tịch ASEAN từ năm 2010 đến nay.",
+                    "Đóng vai trò tích cực trong việc thành lập Cộng đồng ASEAN cuối năm 2015."
+                ],
+                correct: 2
+            },
+            {
+                id: 11,
+                question: "Cộng đồng ASEAN chính thức được thành lập vào thời gian nào?",
+                options: ["2014.", "2015.", "2016.", "2017."],
+                correct: 1
+            },
+            {
+                id: 12,
+                question: "Ý tưởng thành lập Cộng đồng ASEAN được chính thức khẳng định trong văn bản nào?",
+                options: [
+                    "Tuyên bố Băng Cốc (1967).",
+                    "Tuyên bố Ba-li I (1976).",
+                    "Tầm nhìn ASEAN 2020 (1997).",
+                    "Tuyên bố Ba-li II (2003)."
+                ],
+                correct: 2
+            },
+            {
+                id: 13,
+                question: "Ý nào không phản ánh đúng những mục tiêu của ý tưởng xây dựng Cộng đồng ASEAN?",
+                options: [
+                    "Đưa ASEAN trở thành một cộng đồng có mức độ liên kết sâu rộng trên cơ sở ba trụ cột.",
+                    "Đưa ASEAN trở thành một cộng đồng có mức độ liên kết sâu rộng dựa trên sự ràng buộc bởi cơ sở pháp lí là Hiến chương ASEAN.",
+                    "Đưa ASEAN trở thành một cộng đồng có sự mở rộng hợp tác với bên ngoài.",
+                    "Đưa ASEAN trở thành một cộng đồng có sự nhất thể hóa về chính trị."
+                ],
+                correct: 3
+            },
+            {
+                id: 14,
+                question: "Mục đích của việc kí kết Hiến chương ASEAN là",
+                options: [
+                    "xây dựng ASEAN thành một cộng đồng vững mạnh.",
+                    "xây dựng ASEAN thành một tổ chức hợp tác toàn diện.",
+                    "xây dựng ASEAN thành một cộng đồng kinh tế, văn hoá.",
+                    "xây dựng ASEAN thành một tổ chức năng động và hiệu quả."
+                ],
+                correct: 0
+            },
+            {
+                id: 15,
+                question: "Kế hoạch triển khai cụ thể để xây dựng Cộng đồng ASEAN được nêu rõ trong văn bản nào?",
+                options: [
+                    "Tuyên bố về sự hòa hợp ASEAN II thông qua năm 2003.",
+                    "Hiến chương ASEAN thông qua năm 2007.",
+                    "Lộ trình xây dựng Cộng đồng ASEAN (2009 - 2015) thông qua năm 2009.",
+                    "Kế hoạch Tổng thể về Kết nối ASEAN (MPAC) thông qua năm 2010."
+                ],
+                correct: 2
+            },
+            {
+                id: 16,
+                question: "Văn bản nào đã quyết định chính thức thành lập Cộng đồng ASEAN.",
+                options: [
+                    "Tuyên bố Ba-li II (2003).",
+                    "Hiến chương ASEAN (2007).",
+                    "Tuyên bố Cu-a-la Lăm-pơ (2015).",
+                    "Tầm nhìn Cộng đồng ASEAN 2025 (2016)."
+                ],
+                correct: 2
+            },
+            {
+                id: 17,
+                question: "Nội dung đúng khi mô tả về Cộng đồng Chính trị - An ninh ASEAN là",
+                options: [
+                    "được xây dựng nhằm mục tiêu tạo dựng môi trường hòa bình và an ninh ở khu vực, nâng hợp tác chính trị - an ninh lên một nấc thang mới cao hơn và chặt chẽ hơn, trên cơ sở các nguyên tắc cơ bản của ASEAN.",
+                    "được xây dựng nhằm mục tiêu tạo dựng môi trường hòa bình và an ninh ở khu vực, thống nhất thể chế chính trị trên cơ sở các nguyên tắc cơ bản của ASEAN.",
+                    "được xây dựng nhằm mục tiêu tạo dựng trụ cột này giữ vai trò chính cho các trụ cột khác trên cơ sở các nguyên tắc cơ bản của ASEAN.",
+                    "được xây dựng trên nền tảng trụ cột văn hóa - Xã hội đã đạt được, nhằm mục tiêu tạo dựng bản sắc văn hóa chung, thống nhất trong đa dạng của ASEAN."
+                ],
+                correct: 0,
+                note: "Ghi chú: Trên đề gốc cả phương án A và C đều được gạch dưới. Ứng dụng tạm chọn đáp án chuẩn là A."
+            },
+            {
+                id: 18,
+                question: "Thông điệp: \"Một Tầm nhìn, một Bản sắc, một Cộng đồng\" được hiểu như thế nào cho đúng?",
+                options: [
+                    "Toàn bộ Đông Nam Á sẽ là một cộng đồng cùng xây dựng một nền văn hóa chung của khu vực.",
+                    "Toàn bộ Đông Nam Á sẽ là một cộng đồng, nhận thức được các mối liên hệ lịch sử của mình, hiểu rõ di sản văn hóa của mình và gắn bó với nhau bằng một bản sắc chung của khu vực.",
+                    "Toàn bộ Đông Nam Á sẽ là một cộng đồng thịnh vượng và hòa bình ở khu vực.",
+                    "Toàn bộ Đông Nam Á sẽ là một cộng đồng hợp tác chặt chẽ về kinh tế, thống nhất về chính trị - an ninh, văn hóa - xã hội giữa các nước thành viên."
+                ],
+                correct: 1
+            },
+            {
+                id: 19,
+                question: "Ngày 22-11-2015, các nhà lãnh đạo ASEAN đã kí kết",
+                options: [
+                    "Hiến chương ASEAN.",
+                    "văn bản Lộ trình xây dựng Cộng đồng ASEAN (2000-2015).",
+                    "Tuyên bố Ba li II.",
+                    "Tuyên bố Cu-a-la Lăm-pơ."
+                ],
+                correct: 3,
+                note: "Ghi chú: Trên ảnh gốc câu này không có gạch dưới, đáp án chuẩn Lịch sử 12 là D (Tuyên bố Cu-a-la Lăm-pơ)."
+            },
+            {
+                id: 20,
+                question: "Nội dung nào sau đây không phải là ba trụ cột của Cộng đồng ASEAN?",
+                options: [
+                    "Cộng đồng Chính trị - An ninh ASEAN.",
+                    "Cộng đồng kinh tế ASEAN.",
+                    "Cộng đồng văn hoá - xã hội ASEAN.",
+                    "Cộng đồng than thép ASEAN."
+                ],
+                correct: 3
+            },
+            {
+                id: 21,
+                question: "Thời cơ khách quan thuận lợi đã đến với cách mạng Việt Nam năm 1945 vào thời điểm nào?",
+                options: [
+                    "Tháng 5 - 1945, phát xít Đức đầu hàng Đồng minh không điều kiện, Chiến tranh thế giới thứ hai kết thúc ở châu Âu.",
+                    "Ngày 6 - 8 - 1945, Mỹ ném bom nguyên tử xuống thành phố Hi-rô-si-ma của Nhật Bản.",
+                    "Ngày 8 - 8 - 1945, Hồng quân Liên Xô tiêu diệt hơn 1 triệu quân Quan Đông của Nhật Bản ở Đông Bắc Trung Quốc, khiến Nhật Bản bị thiệt hại nặng nề.",
+                    "Ngày 15 - 8 - 1945, Nhật Bản đầu hàng Đồng minh không điều kiện, quân Nhật ở Đông Dương rệu rã, Chính phủ thân Nhật Trần Trọng Kim và bọn tay sai hoang mang cực độ."
+                ],
+                correct: 3
+            },
+            {
+                id: 22,
+                question: "Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam nổ ra trong bối cảnh quốc tế nào sau đây?",
+                options: [
+                    "Liên hợp quốc được thành lập và tuyên bố chống phát xít.",
+                    "Quân phiệt Nhật Bản đầu hàng Đồng minh không điều kiện.",
+                    "Chiến tranh lạnh bùng nổ và lan rộng khắp thế giới.",
+                    "Liên Xô và Mỹ đang ở thế đối đầu gay gắt về quân sự."
+                ],
+                correct: 1
+            },
+            {
+                id: 23,
+                question: "Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp tại Tân Trào (Tuyên Quang) vào ngày 14, 15 - 8 - 1945 đưa ra chủ trương nào sau đây?",
+                options: [
+                    "Phát động cao trào kháng Nhật, cứu nước.",
+                    "Quyết định giành chính quyền ở Hà Nội trước tiên.",
+                    "Thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa.",
+                    "Phát động Tổng tiến công quân địch trên toàn quốc."
+                ],
+                correct: 2
+            },
+            {
+                id: 24,
+                question: "Đại hội Quốc dân tại Tân Trào (Tuyên Quang) ngày 16, 17 - 8 - 1945 đã quyết định chủ trương nào sau đây?",
+                options: [
+                    "Bầu Chính phủ Việt Nam Dân chủ Cộng hoà.",
+                    "Tán thành chủ trương Tổng khởi nghĩa của Đảng.",
+                    "Phát động chiến tranh du kích ở Bắc Bộ.",
+                    "Thông qua bản Quân lệnh số 1."
+                ],
+                correct: 1
+            },
+            {
+                id: 25,
+                question: "Trung ương Đảng Cộng sản Đông Dương phát động Tổng khởi nghĩa tháng 8 - 1945 không vì lí do nào sau đây?",
+                options: [
+                    "Cần phải tận dụng thời cơ trước khi quân Đồng minh vào Đông Dương.",
+                    "Quân phiệt Nhật Bản đầu hàng quân đội Đồng minh không điều kiện.",
+                    "Phong trào giải phóng dân tộc trên thế giới đang phát triển mạnh mẽ.",
+                    "Cách mạng thế giới phát triển và hỗ trợ vật chất cho cách mạng Việt Nam."
+                ],
+                correct: 3
+            },
+            {
+                id: 26,
+                question: "Trong cuộc Tổng khởi nghĩa tháng Tám năm 1945, thắng lợi ở các địa phương nào đóng vai trò quan trọng nhất?",
+                options: [
+                    "Thái Nguyên, Bắc Giang, Hải Dương.",
+                    "Bắc Giang, Hà Nội, Huế.",
+                    "Hà Nội, Huế, Sài Gòn.",
+                    "Sài Gòn, Cần Thơ, Huế."
+                ],
+                correct: 2
+            },
+            {
+                id: 27,
+                question: "Sắp xếp các sự kiện sau đây theo trình tự thời gian: (1) Quân lệnh số 1 được ban bố; (2) Khu giải phóng Việt Bắc được thành lập; (3) Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập; (4) Đại hội Quốc dân Tân Trào; (5) Tổng khởi nghĩa tháng Tám giành thắng lợi ở Hà Nội, Huế, Sài Gòn.",
+                options: [
+                    "1, 2, 3, 4, 5.",
+                    "2, 1, 4, 5, 3.",
+                    "3, 5, 2, 4, 1.",
+                    "5, 2, 3, 1, 4."
+                ],
+                correct: 1
+            },
+            {
+                id: 28,
+                question: "Cách mạng tháng Tám năm 1945 ở nước ta nổ ra dưới hình thức nào?",
+                options: [
+                    "Khởi nghĩa giành chính quyền.",
+                    "Bãi công giành chính quyền.",
+                    "Biểu tình giành chính quyền.",
+                    "Tổng khởi nghĩa giành chính quyền."
+                ],
+                correct: 3
+            },
+            {
+                id: 29,
+                question: "Cách mạng tháng Tám 1945 ở VN thành công đã ảnh hưởng như thế nào đến phong trào cách mạng thế giới?",
+                options: [
+                    "Cổ vũ mạnh mẽ phong trào cách mạng thế giới.",
+                    "Làm sụp đổ hệ thống thuộc địa của chủ nghĩa thực dân.",
+                    "Tăng cường tình đoàn kết giữa các nước thuộc địa.",
+                    "Dẫn đến sự ra đời của các tổ chức yêu nước trên thế giới ngày càng nhiều."
+                ],
+                correct: 0
+            },
+            {
+                id: 30,
+                question: "Nguyên nhân nào là quan trọng nhất quyết định thắng lợi của Cách mạng tháng Tám năm 1945 ở nước ta?",
+                options: [
+                    "Dân tộc Việt Nam vốn có truyền thống yêu nước, đã đấu tranh kiên cường bất khuất.",
+                    "Có khối liên minh công - nông vững chắc, tập hợp được mọi lực lượng yêu nước trong các mặt trận dân tộc thống nhất.",
+                    "Đường lối lãnh đạo cách mạng đúng đắn, sáng tạo của Đảng, đứng đầu là Chủ tịch Hồ Chí Minh.",
+                    "Chiến tranh thế giới thứ hai bước vào giai đoạn kết thúc, tạo ra thời cơ cho cách mạng Việt Nam."
+                ],
+                correct: 2
+            },
+            {
+                id: 31,
+                question: "Cách mạng tháng Tám thành công mở ra bước ngoặt quan trọng trong lịch sử dân tộc Việt Nam vì",
+                options: [
+                    "phá tan xiềng xích nô lệ Pháp - Nhật, lật đổ chế độ phong kiến, thành lập nước Việt Nam Dân chủ Cộng hoà.",
+                    "mở ra kỉ nguyên dân tộc độc lập, tự do, kỉ nguyên nhân dân lao động lên nắm chính quyền làm chủ đất nước.",
+                    "Đảng Cộng sản Đông Dương trở thành đảng cầm quyền, chuẩn bị điều kiện tiên quyết cho những thắng lợi tiếp theo.",
+                    "góp phần làm suy yếu hệ thống thuộc địa của chủ nghĩa thực dân, cổ vũ mạnh mẽ các nước thuộc địa đấu tranh giải phóng dân tộc."
+                ],
+                correct: 1
+            },
+            {
+                id: 32,
+                question: "Nghệ thuật chớp thời cơ của Đảng Cộng sản Đông Dương trong Cách mạng tháng Tám năm 1945 được thể hiện qua quyết định nào sau đây?",
+                options: [
+                    "Giành chính quyền trước khi quân Đồng minh vào giải giáp vũ khí quân đội Nhật.",
+                    "Giành chính quyền trên toàn quốc ngay khi quân đội Nhật Bản đảo chính Pháp.",
+                    "Tiến hành khởi nghĩa bằng lực lượng vũ trang ba thứ quân ngay khi Nhật đầu hàng.",
+                    "Tổ chức ngay Cao trào kháng Nhật sau khi quân Nhật Bản đầu hàng Đồng minh."
+                ],
+                correct: 0
+            },
+            {
+                id: 33,
+                question: "Thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam để lại bài học kinh nghiệm quan trọng nào sau đây cho sự nghiệp bảo vệ Tổ quốc Việt Nam?",
+                options: [
+                    "Xây dựng thế trận toàn dân đánh giặc, phát triển lực lượng ở cả nông thôn và thành thị.",
+                    "Xây dựng lực lượng vũ trang ba thứ quân, kết hợp sức mạnh của lực lượng chính trị.",
+                    "Xây dựng khối đại đoàn kết quốc tế, phát huy sự giúp đỡ từ các nước xã hội chủ nghĩa.",
+                    "Xây dựng nền quốc phòng toàn dân, lấy lực lượng vũ trang ba thứ quân làm nòng cốt."
+                ],
+                correct: 0
+            },
+            {
+                id: 34,
+                question: "Chiều ngày 16/8/1945, một đội Giải phóng quân do Võ Nguyên Giáp chỉ huy, xuất phát từ Tân Trào về giải phóng thị xã",
+                options: ["Cao Bằng.", "Thái Nguyên.", "Tuyên Quang.", "Lào Cai."],
+                correct: 1
+            },
+            {
+                id: 35,
+                question: "Một trong bốn địa phương giành được chính quyền sớm nhất trong Cách mạng tháng Tám năm 1945 là",
+                options: ["Hải Phòng.", "Tuyên Quang.", "Bắc Giang.", "Quảng Ninh."],
+                correct: 2
+            },
+            {
+                id: 36,
+                question: "Người viết bản \"Tuyên ngôn Độc lập\" của nước Việt Nam Dân chủ Cộng hoà là ai?",
+                options: ["Trần Phú.", "Hồ Chí Minh.", "Trường Chinh.", "Phạm Văn Đồng."],
+                correct: 1
+            },
+            {
+                id: 37,
+                question: "\"Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mệnh và của cải để giữ vững quyền tự do và độc lập ấy\". Đoạn tư liệu trên được trích trong văn kiện nào sau đây?",
+                options: [
+                    "Tuyên ngôn Độc lập.",
+                    "Chỉ thị Toàn dân kháng chiến.",
+                    "Lời kêu gọi toàn quốc kháng chiến.",
+                    "Tác phẩm Kháng chiến nhất định thắng lợi."
+                ],
+                correct: 0
+            },
+            {
+                id: 38,
+                question: "Sự kiện nào sau đây đã đánh dấu sự sụp đổ hoàn toàn của chế độ phong kiến Việt Nam?",
+                options: [
+                    "Cách mạng tháng Tám giành thắng lợi trên cả nước.",
+                    "Vua Bảo Đại tuyên bố thoái vị.",
+                    "Nước Việt Nam Dân chủ Cộng hoà ra đời.",
+                    "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập."
+                ],
+                correct: 1
+            },
+            {
+                id: 39,
+                question: "Trong cao trào kháng Nhật, cứu nước, khẩu hiệu nào sau đây đáp ứng nguyện vọng cấp bách của người nông dân?",
+                options: [
+                    "\"Đánh đuổi Pháp – Nhật\".",
+                    "Cơm áo và hoà bình.",
+                    "\"Sắm vũ khí đuổi thù chung\".",
+                    "\"Phá kho thóc, giải quyết nạn đói\"."
+                ],
+                correct: 3
+            },
+            {
+                id: 40,
+                question: "Nội dung nào sau đây là một trong những chủ trương của Hội nghị toàn quốc của Đảng Cộng sản Đông Dương từ ngày 14 đến ngày 15/8/1945?",
+                options: [
+                    "Thành lập Uỷ ban Khởi nghĩa toàn quốc.",
+                    "Phát động cao trào kháng Nhật, cứu nước.",
+                    "Thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa.",
+                    "Chính thức phát lệnh Tổng khởi nghĩa trong cả nước."
+                ],
+                correct: 2
+            },
+            {
+                id: 41,
+                question: "Thời cơ \"ngàn năm có một\" của Cách mạng tháng Tám năm 1945 tồn tại trong khoảng thời gian nào?",
+                options: [
+                    "Quân phiệt Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào Đông Dương.",
+                    "Quân phiệt Nhật đảo chính Pháp đến trước khi quân Đồng minh vào Đông Dương.",
+                    "Quân phiệt Nhật vào Đông Dương đến trước ngày Nhật Bản đảo chính Pháp.",
+                    "Quân Đồng minh vào Đông Dương giải giáp quân phiệt Nhật."
+                ],
+                correct: 0
+            },
+            {
+                id: 42,
+                question: "Yếu tố khách quan nào sau đây đã tạo điều kiện thuận lợi để Cách mạng tháng Tám năm 1945 ở Việt Nam diễn ra nhanh chóng và ít đổ máu?",
+                options: [
+                    "Sự chuẩn bị chu đáo về mọi mặt suốt 15 năm của ta.",
+                    "Quân phiệt Nhật đầu hàng Đồng minh.",
+                    "Tinh thần yêu nước của nhân dân Việt Nam.",
+                    "Sự lãnh đạo đúng đắn của Đảng."
+                ],
+                correct: 1
+            },
+            {
+                id: 43,
+                question: "Nội dung nào sau đây là bài học của Cách mạng tháng Tám năm 1945 cũng là vấn đề có ý nghĩa sống còn của nước ta hiện nay?",
+                options: [
+                    "Dự đoán, nắm bắt thời cơ, vượt qua thách thức.",
+                    "Vận dụng sáng tạo chủ nghĩa Mác – Lê-nin vào thực tiễn cách mạng.",
+                    "Tập hợp rộng rãi các lực lượng yêu nước, cô lập kẻ thù.",
+                    "Kết hợp linh hoạt các hình thức đấu tranh cách mạng."
+                ],
+                correct: 0
+            },
+            {
+                id: 44,
+                question: "Những địa phương nào sau đây giành được chính quyền muộn nhất cả nước trong Tổng khởi nghĩa tháng Tám năm 1945?",
+                options: [
+                    "Hà Giang và Tuyên Quang.",
+                    "Bạc Liêu và Hà Tiên.",
+                    "Đồng Nai Thượng và Hà Tiên.",
+                    "Đồng Nai Thượng và An Giang."
+                ],
+                correct: 2
+            },
+            {
+                id: 45,
+                question: "\"Quân lệnh số 1\" và lệnh Tổng khởi nghĩa trong cả nước được ban bố bởi",
+                options: [
+                    "Mặt trận Việt Minh.",
+                    "Ban Chấp hành Trung ương Đảng.",
+                    "Uỷ ban Khởi nghĩa toàn quốc.",
+                    "Uỷ ban Dân tộc giải phóng Việt Nam."
+                ],
+                correct: 2
+            },
+            {
+                id: 46,
+                question: "Cách mạng tháng Tám năm 1945 giành thắng lợi đã",
+                options: [
+                    "góp phần khiến Nhật Bản đầu hàng Đồng minh không điều kiện.",
+                    "mở ra kỉ nguyên độc lập, tự do cho dân tộc Việt Nam.",
+                    "làm sụp đổ hoàn toàn hệ thống thuộc địa của chủ nghĩa thực dân.",
+                    "làm đảo lộn chiến lược toàn cầu của Mỹ."
+                ],
+                correct: 1
+            }
+        ];
+
+        /* =========================================================================
+           STATE & VARIABLES
+           ========================================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let correctCount = 0;
+        let isAnswered = false;
+        let isReviewMode = false;
+        let userHistory = []; // { q, chosenText, correctText, isCorrect, timeTaken, points }
+        let wrongQuestionsList = [];
+
+        let questionStartTime = 0;
+        let timerInterval = null;
+        let autoNextTimeout = null;
+
+        // Quizizz-inspired distinctive colors for A, B, C, D cards
+        const OPTION_COLORS = [
+            { base: "bg-sky-50 border-sky-200 hover:bg-sky-100 hover:border-sky-400 text-sky-950", badge: "bg-sky-500 text-white" },
+            { base: "bg-emerald-50 border-emerald-200 hover:bg-emerald-100 hover:border-emerald-400 text-emerald-950", badge: "bg-emerald-500 text-white" },
+            { base: "bg-amber-50 border-amber-200 hover:bg-amber-100 hover:border-amber-400 text-amber-950", badge: "bg-amber-500 text-white" },
+            { base: "bg-fuchsia-50 border-fuchsia-200 hover:bg-fuchsia-100 hover:border-fuchsia-400 text-fuchsia-950", badge: "bg-fuchsia-500 text-white" }
+        ];
+        const LETTERS = ["A", "B", "C", "D"];
+
+        /* =========================================================================
+           WEB AUDIO API SOUND EFFECTS
+           ========================================================================= */
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    // Upbeat Quizizz-style ding (2 notes)
+                    const osc1 = audioCtx.createOscillator();
+                    const gain1 = audioCtx.createGain();
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(523.25, now); // C5
+                    osc1.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc1.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain1.gain.setValueAtTime(0.15, now);
+                    gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                    osc1.connect(gain1);
+                    gain1.connect(audioCtx.destination);
+                    osc1.start(now);
+                    osc1.stop(now + 0.45);
+                } else if (type === 'wrong') {
+                    // Low buzz
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'finish') {
+                    // Fanfare chord
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.7 + idx * 0.08);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + 0.75 + idx * 0.08);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio error:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            text.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+            lucide.createIcons();
+        }
+
+        /* =========================================================================
+           HELPER: SHUFFLE ARRAY
+           ========================================================================= */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* =========================================================================
+           NAVIGATION & MODAL
+           ========================================================================= */
+        function showScreen(screenId) {
+            ['startScreen', 'quizScreen', 'resultScreen'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                    if (id === 'quizScreen') el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    if (id === 'quizScreen') el.classList.remove('flex');
+                }
+            });
+        }
+
+        function confirmReturnHome() {
+            const quizVisible = !document.getElementById('quizScreen').classList.contains('hidden');
+            if (quizVisible) {
+                document.getElementById('confirmModal').classList.remove('hidden');
+            } else {
+                goHome();
+            }
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function goHome() {
+            clearInterval(timerInterval);
+            clearTimeout(autoNextTimeout);
+            closeConfirmModal();
+            showScreen('startScreen');
+        }
+
+        /* =========================================================================
+           QUIZ ENGINE
+           ========================================================================= */
+        function startQuiz(onlyWrong = false) {
+            initAudio();
+            clearTimeout(autoNextTimeout);
+            clearInterval(timerInterval);
+
+            isReviewMode = onlyWrong;
+            const doShuffleQ = document.getElementById('shuffleQuestions').checked;
+            const doShuffleOpt = document.getElementById('shuffleOptions').checked;
+
+            let source = onlyWrong ? wrongQuestionsList : RAW_QUESTIONS;
+            if (!source || source.length === 0) source = RAW_QUESTIONS;
+
+            // Prepare question instances
+            let prepared = source.map(q => {
+                const optionObjects = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.correct
+                }));
+                const finalOptions = doShuffleOpt ? shuffleArray(optionObjects) : optionObjects;
+                return {
+                    ...q,
+                    displayOptions: finalOptions
+                };
+            });
+
+            if (doShuffleQ) {
+                prepared = shuffleArray(prepared);
+            }
+
+            activeQuestions = prepared;
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            bestStreak = 0;
+            correctCount = 0;
+            userHistory = [];
+
+            document.getElementById('totalQNum').textContent = activeQuestions.length;
+            document.getElementById('scoreCount').textContent = '0';
+            document.getElementById('streakCount').textContent = '0';
+            document.getElementById('streakContainer').classList.remove('streak-active', 'bg-amber-500/30', 'border-amber-400');
+
+            const badge = document.getElementById('reviewModeBadge');
+            if (isReviewMode) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            showScreen('quizScreen');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            clearTimeout(autoNextTimeout);
+            clearInterval(timerInterval);
+
+            const q = activeQuestions[currentIndex];
+            document.getElementById('currentQNum').textContent = currentIndex + 1;
+            document.getElementById('originalQId').textContent = q.id;
+            document.getElementById('questionText').textContent = q.question;
+
+            // Progress bar
+            const pct = (currentIndex / activeQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            // Optional note
+            const noteEl = document.getElementById('questionNote');
+            const noteText = document.getElementById('questionNoteText');
+            if (q.note) {
+                noteText.textContent = q.note;
+                noteEl.classList.remove('hidden');
+            } else {
+                noteEl.classList.add('hidden');
+            }
+
+            // Re-trigger pop-in animation
+            const card = document.getElementById('questionCard');
+            card.classList.remove('animate-pop-in', 'animate-shake');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('animate-pop-in');
+
+            // Hide feedback banner
+            document.getElementById('feedbackBanner').classList.add('hidden');
+
+            // Render options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            q.displayOptions.forEach((opt, idx) => {
+                const color = OPTION_COLORS[idx % OPTION_COLORS.length];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `opt-btn-${idx}`;
+                btn.className = `option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 shadow-sm cursor-pointer ${color.base}`;
+                btn.onclick = () => selectOption(idx);
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg ${color.badge} font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm mt-0.5">${LETTERS[idx]}</span>
+                    <span class="font-medium text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+                    <span class="status-icon hidden shrink-0 mt-0.5"></span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Start question timer
+            questionStartTime = Date.now();
+            document.getElementById('questionTime').textContent = '0.0s';
+            timerInterval = setInterval(() => {
+                const elapsed = ((Date.now() - questionStartTime) / 1000).toFixed(1);
+                document.getElementById('questionTime').textContent = `${elapsed}s`;
+            }, 100);
+
+            lucide.createIcons();
+        }
+
+        function selectOption(chosenIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = activeQuestions[currentIndex];
+            const elapsedSec = (Date.now() - questionStartTime) / 1000;
+            const chosenOpt = q.displayOptions[chosenIdx];
+            const isCorrect = chosenOpt.isCorrect;
+
+            const correctIdx = q.displayOptions.findIndex(o => o.isCorrect);
+            const correctOptText = q.displayOptions[correctIdx].text;
+
+            // Update score & streak
+            let earnedPoints = 0;
+            if (isCorrect) {
+                correctCount++;
+                streak++;
+                if (streak > bestStreak) bestStreak = streak;
+
+                // Quizizz-style score: Base 600 + speed bonus (up to 400) + streak bonus
+                const speedBonus = Math.max(0, Math.round(400 - elapsedSec * 25));
+                const streakBonus = Math.min(streak - 1, 5) * 50;
+                earnedPoints = 600 + speedBonus + streakBonus;
+                score += earnedPoints;
+
+                playSound('correct');
+            } else {
+                streak = 0;
+                playSound('wrong');
+                const card = document.getElementById('questionCard');
+                card.classList.add('animate-shake');
+            }
+
+            // Update HUD
+            document.getElementById('scoreCount').textContent = score.toLocaleString('vi-VN');
+            document.getElementById('streakCount').textContent = streak;
+            const streakEl = document.getElementById('streakContainer');
+            if (streak >= 3) {
+                streakEl.classList.add('streak-active', 'bg-amber-500/30', 'border-amber-400');
+            } else {
+                streakEl.classList.remove('streak-active', 'bg-amber-500/30', 'border-amber-400');
+            }
+
+            // Save history
+            userHistory.push({
+                q,
+                chosenText: chosenOpt.text,
+                correctText: correctOptText,
+                isCorrect,
+                timeTaken: elapsedSec.toFixed(1),
+                points: earnedPoints
+            });
+
+            // Style buttons for instant feedback
+            q.displayOptions.forEach((opt, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                const iconBox = btn.querySelector('.status-icon');
+
+                if (idx === correctIdx) {
+                    btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 shadow-md bg-emerald-500 border-emerald-700 text-white scale-[1.01]";
+                    const badge = btn.querySelector('span');
+                    badge.className = "w-8 h-8 rounded-lg bg-white text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5";
+                    iconBox.innerHTML = `<i data-lucide="check-circle-2" class="w-6 h-6 text-white"></i>`;
+                    iconBox.classList.remove('hidden');
+                } else if (idx === chosenIdx && !isCorrect) {
+                    btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 shadow-md bg-rose-500 border-rose-700 text-white";
+                    const badge = btn.querySelector('span');
+                    badge.className = "w-8 h-8 rounded-lg bg-white text-rose-700 font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5";
+                    iconBox.innerHTML = `<i data-lucide="x-circle" class="w-6 h-6 text-white"></i>`;
+                    iconBox.classList.remove('hidden');
+                } else {
+                    btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 opacity-45 bg-gray-100 border-gray-200 text-gray-500";
+                }
+            });
+
+            // Feedback Banner
+            const banner = document.getElementById('feedbackBanner');
+            const fIconBox = document.getElementById('feedbackIconBox');
+            const fIcon = document.getElementById('feedbackIcon');
+            const fTitle = document.getElementById('feedbackTitle');
+            const fSub = document.getElementById('feedbackSubtitle');
+
+            banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+            if (isCorrect) {
+                banner.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+                fIconBox.className = "w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-emerald-500";
+                fIcon.setAttribute('data-lucide', 'check');
+                fTitle.textContent = streak >= 3 ? `Tuyệt vời! Chuỗi ${streak} câu đúng 🔥` : "Chính xác!";
+                fSub.textContent = `+${earnedPoints} điểm (${elapsedSec.toFixed(1)} giây)`;
+            } else {
+                banner.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+                fIconBox.className = "w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-rose-500";
+                fIcon.setAttribute('data-lucide', 'x');
+                fTitle.textContent = "Chưa chính xác!";
+                fSub.textContent = "Đáp án đúng đã được đánh dấu màu xanh.";
+            }
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            if (currentIndex === activeQuestions.length - 1) {
+                nextBtn.querySelector('span').textContent = 'Xem kết quả';
+            } else {
+                nextBtn.querySelector('span').textContent = 'Câu tiếp theo';
+            }
+
+            lucide.createIcons();
+
+            // Auto-advance if enabled
+            const autoNext = document.getElementById('autoNextToggle').checked;
+            if (autoNext) {
+                autoNextTimeout = setTimeout(() => {
+                    nextQuestion();
+                }, 1400);
+            }
+        }
+
+        function nextQuestion() {
+            clearTimeout(autoNextTimeout);
+            if (!isAnswered) return;
+
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        /* =========================================================================
+           FINISH & RESULTS SUMMARY
+           ========================================================================= */
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            clearTimeout(autoNextTimeout);
+            document.getElementById('progressBar').style.width = '100%';
+            playSound('finish');
+
+            const total = activeQuestions.length;
+            const accuracy = Math.round((correctCount / total) * 100);
+
+            document.getElementById('resScore').textContent = score.toLocaleString('vi-VN');
+            document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+            document.getElementById('resRatio').textContent = `${correctCount}/${total}`;
+            document.getElementById('resBestStreak').textContent = bestStreak;
+
+            // Result message based on accuracy
+            const msgEl = document.getElementById('resultMessage');
+            if (accuracy === 100) msgEl.textContent = "Xuất sắc tuyệt đối! Bạn đã nắm vững toàn bộ kiến thức 🎉";
+            else if (accuracy >= 85) msgEl.textContent = "Làm rất tốt! Bạn đã sẵn sàng cho bài kiểm tra Lịch sử 12.";
+            else if (accuracy >= 65) msgEl.textContent = "Khá tốt! Hãy xem lại các câu làm sai để đạt điểm tối đa nhé.";
+            else msgEl.textContent = "Cố gắng lên! Bấm 'Làm lại các câu sai' để ôn tập lại nhanh hơn.";
+
+            // Collect wrong questions for retry
+            wrongQuestionsList = userHistory.filter(h => !h.isCorrect).map(h => {
+                // Return original raw question object
+                return RAW_QUESTIONS.find(rq => rq.id === h.q.id);
+            });
+
+            const retryBtn = document.getElementById('retryWrongBtn');
+            if (wrongQuestionsList.length > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('wrongCountBadge').textContent = wrongQuestionsList.length;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            filterSummary('all');
+            showScreen('resultScreen');
+            lucide.createIcons();
+        }
+
+        function filterSummary(mode) {
+            // Update active tab styling
+            const tabs = { all: 'tabAll', wrong: 'tabWrong', correct: 'tabCorrect' };
+            Object.entries(tabs).forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                if (key === mode) {
+                    el.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm transition";
+                } else {
+                    el.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-800 transition";
+                }
+            });
+
+            const container = document.getElementById('summaryList');
+            container.innerHTML = '';
+
+            let filtered = userHistory;
+            if (mode === 'wrong') filtered = userHistory.filter(h => !h.isCorrect);
+            if (mode === 'correct') filtered = userHistory.filter(h => h.isCorrect);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-gray-400 text-sm font-medium">Không có câu hỏi nào trong mục này.</div>`;
+                return;
+            }
+
+            filtered.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-2xl border-l-4 ${item.isCorrect ? 'bg-emerald-50/60 border-emerald-500 border-t border-r border-b border-t-emerald-100 border-r-emerald-100 border-b-emerald-100' : 'bg-rose-50/60 border-rose-500 border-t border-r border-b border-t-rose-100 border-r-rose-100 border-b-rose-100'}`;
+
+                div.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            Câu gốc #${item.q.id} • ${item.isCorrect ? 'Đúng' : 'Sai'} (${item.timeTaken}s)
+                        </span>
+                        <span class="text-xs font-bold ${item.isCorrect ? 'text-emerald-600' : 'text-gray-400'}">
+                            +${item.points} điểm
+                        </span>
+                    </div>
+                    <p class="font-semibold text-gray-900 text-sm mb-2">${item.q.question}</p>
+                    <div class="space-y-1 text-xs sm:text-sm">
+                        ${!item.isCorrect ? `<div class="text-rose-700 flex items-start gap-1.5"><span class="font-bold shrink-0">Bạn chọn:</span> <span>${item.chosenText}</span></div>` : ''}
+                        <div class="text-emerald-700 flex items-start gap-1.5"><span class="font-bold shrink-0">Đáp án đúng:</span> <span>${item.correctText}</span></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        /* =========================================================================
+           KEYBOARD SHORTCUTS (1-4, A-D, Enter)
+           ========================================================================= */
+        document.addEventListener('keydown', (e) => {
+            const quizVisible = !document.getElementById('quizScreen').classList.contains('hidden');
+            if (!quizVisible) return;
+
+            const key = e.key.toLowerCase();
+            if (!isAnswered) {
+                if (key === '1' || key === 'a') selectOption(0);
+                else if (key === '2' || key === 'b') selectOption(1);
+                else if (key === '3' || key === 'c') selectOption(2);
+                else if (key === '4' || key === 'd') selectOption(3);
+            } else {
+                if (key === 'enter' || key === ' ') {
+                    e.preventDefault();
+                    nextQuestion();
+                }
+            }
+        });
+
+        // Initialize Lucide icons on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
